@@ -33,6 +33,29 @@
       max-height: 60vh;
       height: auto;
     }
+
+    /* Marco de franjas amarillas y negras en los 4 lados */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      padding: clamp(16px, 3vw, 32px); /* grosor del marco */
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffcd00 0 22px,
+        #000 22px 44px
+      );
+      /* recorta el centro para dejar solo el borde */
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
